@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123c78">
+<title>ElevateStudy | Learn Smarter. Aim Higher.</title>
+<style>
+:root{--navy:#123c78;--blue:#1769d2;--sky:#eaf3ff;--ink:#17243a;--muted:#64748b;--line:#dce6f2;--white:#fff;--green:#16835d}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f5f8fc;color:var(--ink)}
+header{background:linear-gradient(120deg,#10366d,#1976df);color:white;padding:20px max(18px,calc((100% - 1050px)/2))}
+.brand{font-size:25px;font-weight:800;letter-spacing:.2px}.tag{opacity:.9;margin-top:5px;font-size:13px}
+main{max-width:1050px;margin:auto;padding:22px 16px 60px}
+.topline{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:25px;margin:8px 0 6px}h2{font-size:20px;margin:20px 0 12px}p{line-height:1.55}
+.sub{color:var(--muted);margin:0 0 16px}
+.search{width:100%;max-width:430px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;text-align:left;box-shadow:0 3px 12px #153b6b0a}
+button.card{cursor:pointer;color:inherit;font:inherit;transition:.15s}button.card:active{transform:scale(.985)}button.card:hover{border-color:#83b5f4;background:#fbfdff}
+.card strong{display:block;font-size:16px;margin:5px 0}.card small{color:var(--muted);line-height:1.4}
+.emoji{font-size:25px}.pill{display:inline-block;background:var(--sky);color:var(--navy);padding:5px 9px;border-radius:99px;font-size:12px;font-weight:700}
+button.primary,.back{border:0;border-radius:11px;padding:11px 15px;background:var(--blue);color:white;font-weight:700;cursor:pointer}
+.back{background:#e7eef8;color:var(--navy)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:10px}
+.note{background:#f0f7ff;border-left:4px solid var(--blue);padding:12px 14px;border-radius:8px;margin:12px 0}
+.question{padding:13px 0;border-bottom:1px solid var(--line)}.question:last-child{border:0}
+label.option{display:block;padding:8px 10px;margin:7px 0;background:#f7f9fc;border-radius:8px;cursor:pointer}
+.result{font-weight:700;margin-top:12px}.correct{color:var(--green)}.wrong{color:#b42318}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="brand">ElevateStudy</div><div class="tag">Learn Smarter. Aim Higher.</div></header>
+<main>
+<section id="home">
+ <div class="topline"><div><span class="pill">YOUR LEARNING SPACE</span><h1>What would you like to learn?</h1><p class="sub">Choose your level, open a subject and start revising.</p></div>
+ <input id="search" class="search" placeholder="Search levels or subjects…" aria-label="Search levels or subjects"></div>
+ <h2>1. Choose your level</h2>
+ <div id="levels" class="grid"></div>
+ <h2>Explore more learning</h2>
+ <div class="grid" id="extras"></div>
+</section>
+<section id="subjectsPage" class="hidden">
+ <div class="breadcrumb" id="levelCrumb"></div><div class="actions"><button class="back" onclick="goHome()">← All levels</button></div>
+ <h1 id="levelTitle"></h1><p class="sub">Choose a subject to see topics, notes and revision activities.</p><div id="subjects" class="grid"></div>
+</section>
+<section id="topicsPage" class="hidden">
+ <div class="breadcrumb" id="topicCrumb"></div><div class="actions"><button class="back" onclick="showSubjects()">← Subjects</button></div>
+ <h1 id="subjectTitle"></h1><p class="sub">Choose a topic to study or practise.</p><div id="topics" class="grid"></div>
+</section>
+<section id="lessonPage" class="hidden">
+ <div class="breadcrumb" id="lessonCrumb"></div><div class="actions"><button class="back" onclick="showTopics()">← Topics</button></div>
+ <h1 id="lessonTitle"></h1><div id="lessonContent" class="panel"></div>
+ <div class="actions"><button class="primary" onclick="showQuiz()">Practise this topic</button></div>
+</section>
+<section id="quizPage" class="hidden">
+ <div class="breadcrumb" id="quizCrumb"></div><div class="actions"><button class="back" onclick="showLesson()">← Back to notes</button></div>
+ <h1 id="quizTitle">Quick revision quiz</h1><div class="panel" id="quizContent"></div>
+</section>
+</main>
+<footer>ElevateStudy • Learning content is being expanded. Always follow your school's current syllabus.</footer>
+<script>
+const levels=[
+ {id:'primary',name:'Primary School',emoji:'🎒',desc:'Foundational learning and primary revision',subjects:['Mathematics','English','Kiswahili','Science and Technology','Social Studies','Agriculture','Creative Arts']},
+ {id:'junior',name:'Junior School',emoji:'📘',desc:'Junior school subjects and skills',subjects:['Mathematics','English','Kiswahili','Integrated Science','Pre-Technical Studies','Social Studies','Agriculture','Creative Arts and Sports','Religious Education']},
+ {id:'senior',name:'Senior School',emoji:'🎓',desc:'Senior school pathways and subjects',subjects:['Mathematics','English','Kiswahili','Biology','Chemistry','Physics','Agriculture','Computer Studies','Business Studies','Geography','History','CRE','Community Service Learning']},
+ {id:'college',name:'College',emoji:'🏫',desc:'Certificate, diploma and technical learning',subjects:['Information Technology','Business Management','Accounting','Engineering Basics','Hospitality','Communication Skills','Applied Science']},
+ {id:'university',name:'University',emoji:'🏛️',desc:'Undergraduate and advanced study areas',subjects:['Computer Science','Engineering','Business and Economics','Education','Health Sciences','Law','Agriculture','Humanities']},
+ {id:'skills',name:'Skills & Lifelong Learning',emoji:'💡',desc:'Practical skills for life and work',subjects:['Digital Skills','Coding','Entrepreneurship','Financial Literacy','Languages','Career Skills','Creative Skills']}
+];
+const topicBank={
+ 'Mathematics':[['Numbers and operations','Work with numbers, place value and the four basic operations.'],['Fractions, decimals and percentages','Fractions represent parts of a whole. A percentage is a fraction out of 100.'],['Algebra','Use letters to represent unknown numbers. Example: if x + 3 = 8, then x = 5.'],['Geometry and measurement','Study shapes, angles, length, area and volume.']],
+ 'English':[['Grammar','Study parts of speech, sentence structure, punctuation and tenses.'],['Comprehension','Read a passage carefully, identify its main idea and support answers with details.'],['Writing skills','Plan, draft, revise and proofread clear paragraphs and compositions.']],
+ 'Kiswahili':[['Sarufi','Jifunze aina za maneno, ngeli, nyakati na uundaji wa sentensi.'],['Ufahamu','Soma kifungu kwa makini, tambua ujumbe mkuu na ujibu maswali.'],['Insha','Panga mawazo, andika rasimu, kisha sahihisha sarufi na tahajia.']],
+ 'Chemistry':[['Introduction to Chemistry','Chemistry is the study of substances, their properties and how they change.'],['States of matter','The three common states are solid, liquid and gas. Heating can change a substance from one state to another.'],['Elements and the periodic table','An element contains one type of atom. The periodic table arranges elements by atomic number and recurring properties.'],['Chemical equations','A balanced equation has the same number of each type of atom on both sides.']],
+ 'Physics':[['Measurement','Physics uses measurements. Common SI units include metre (m), kilogram (kg) and second (s).'],['Forces','A force is a push or pull. It can change an object’s motion or shape.'],['Energy','Energy is the ability to do work. It can be transferred or transformed from one form to another.'],['Waves','A wave transfers energy from place to place without overall transfer of matter.']],
+ 'Agriculture':[['Soil','Soil supports plant growth and contains mineral particles, organic matter, water and air.'],['Crop production','Healthy crop production involves suitable varieties, land preparation, planting, care and harvesting.'],['Livestock production','Good animal care includes suitable housing, feeding, hygiene and disease prevention.']],
+ 'Biology':[['Characteristics of living things','Living things show processes such as nutrition, respiration, growth, excretion, reproduction and sensitivity.'],['Cells','The cell is the basic structural and functional unit of living organisms.'],['Nutrition','Organisms obtain and use nutrients for energy, growth and repair.']],
+ 'Computer Studies':[['Computer basics','A computer receives data, processes it, stores it and produces information.'],['Digital safety','Use strong unique passwords, protect personal information and think carefully before opening links.'],['Programming concepts','Programs use instructions, sequence, selection and repetition to solve problems.']],
+ 'Business Studies':[['Entrepreneurship','An entrepreneur identifies an opportunity and organises resources to provide a product or service.'],['Saving and budgeting','A budget plans expected income and spending. Saving means setting aside money for future needs.']]
+};
+const defaultTopics=[['Introduction','Start by identifying the key ideas and vocabulary in this subject.'],['Core concepts','Make short notes, study examples and connect new ideas to what you already know.'],['Practice and application','Try questions, explain your reasoning and review mistakes to improve.']];
+let currentLevel=null,currentSubject=null,currentTopic=null,currentQuestionSet=[];
+function el(id){return document.getElementById(id)}
+function card(title,desc,emoji,action){let b=document.createElement('button');b.className='card';b.innerHTML=`<span class="emoji">${emoji}</span><strong>${title}</strong><small>${desc}</small>`;b.onclick=action;return b}
+function init(){
+ levels.forEach(l=>el('levels').append(card(l.name,l.desc,l.emoji,()=>openLevel(l.id))));
+ [['💻','Technology & Computing','Digital tools, coding and technology'],['💼','Business & Money','Business, money and entrepreneurship'],['🗣️','Languages & Communication','Languages and communication skills'],['🧭','Careers & Work','Career exploration and workplace skills']].forEach(x=>el('extras').append(card(x[1],x[2],x[0],()=>openLevel('skills'))));
+ el('search').addEventListener('input',filterCards);
+}
+function filterCards(){let q=el('search').value.toLowerCase();document.querySelectorAll('#levels .card').forEach(c=>c.classList.toggle('hidden',!c.innerText.toLowerCase().includes(q)))}
+function hideAll(){['home','subjectsPage','topicsPage','lessonPage','quizPage'].forEach(x=>el(x).classList.add('hidden'))}
+function goHome(){hideAll();el('home').classList.remove('hidden')}
+function openLevel(id){currentLevel=levels.find(l=>l.id===id);hideAll();el('subjectsPage').classList.remove('hidden');el('levelCrumb').textContent='Home / '+currentLevel.name;el('levelTitle').textContent=currentLevel.name+' subjects';el('subjects').innerHTML='';currentLevel.subjects.forEach(s=>el('subjects').append(card(s,'Open topics, notes and revision questions','📚',()=>openSubject(s))))}
+function showSubjects(){openLevel(currentLevel.id)}
+function openSubject(s){currentSubject=s;hideAll();el('topicsPage').classList.remove('hidden');el('topicCrumb').textContent=currentLevel.name+' / '+s;el('subjectTitle').textContent=s;el('topics').innerHTML='';(topicBank[s]||defaultTopics).forEach((t,i)=>el('topics').append(card(t[0],t[1],'📝',()=>openTopic(t,i))))}
+function showTopics(){openSubject(currentSubject)}
+function openTopic(t,i){currentTopic=t;hideAll();el('lessonPage').classList.remove('hidden');el('lessonCrumb').textContent=currentLevel.name+' / '+currentSubject+' / '+t[0];el('lessonTitle').textContent=t[0];el('lessonContent').innerHTML=`<h2>Study notes</h2><p>${t[1]}</p><div class="note"><b>Revision tip:</b> Write the main idea in your own words, then give one example. Check your class notes and teacher's syllabus for the full topic.</div><h3>Remember</h3><p>Read carefully, practise regularly and correct any mistakes. More detailed notes and curriculum-specific lessons will be added as the learning library grows.</p>`}
+function showLesson(){hideAll();el('lessonPage').classList.remove('hidden')}
+function showQuiz(){
+ hideAll();el('quizPage').classList.remove('hidden');el('quizCrumb').textContent=currentSubject+' / '+currentTopic[0]+' / Practice';el('quizTitle').textContent='Quick revision: '+currentTopic[0];
+ let qs=quizFor(currentSubject,currentTopic[0]);currentQuestionSet=qs;
+ el('quizContent').innerHTML=qs.map((q,i)=>`<div class="question"><b>${i+1}. ${q.q}</b>${q.a.map((a,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"> ${a}</label>`).join('')}</div>`).join('')+`<button class="primary" onclick="markQuiz()">Mark my answers</button><div id="quizResult" class="result"></div>`;
+}
+function quizFor(s,t){
+ if(s==='Chemistry'&&t.includes('States'))return [{q:'Which state has a fixed shape and fixed volume?',a:['Solid','Liquid','Gas'],correct:0,why:'A solid keeps its shape and volume.'},{q:'What happens when liquid water freezes?',a:['It becomes a solid','It becomes a gas','It disappears'],correct:0,why:'Freezing changes a liquid into a solid.'}];
+ if(s==='Mathematics'&&t==='Algebra')return [{q:'If x + 3 = 8, what is x?',a:['5','11','3'],correct:0,why:'Subtract 3 from both sides: x = 5.'},{q:'What does a variable represent?',a:['An unknown or changing value','Always zero','A unit of length'],correct:0,why:'A variable is a symbol representing a value.'}];
+ if(s==='Physics'&&t==='Waves')return [{q:'What does a wave transfer?',a:['Energy','Matter as a whole','Only objects'],correct:0,why:'A wave transfers energy.'},{q:'Which is an example of a wave?',a:['Sound','A stationary book','A stone at rest'],correct:0,why:'Sound travels as a wave.'}];
+ if(s==='Agriculture'&&t==='Soil')return [{q:'Which component of soil comes from decayed living material?',a:['Humus','Plastic','Metal'],correct:0,why:'Humus is decomposed organic matter.'},{q:'Why is air in soil important?',a:['It helps roots and soil organisms respire','It makes soil disappear','It stops all plant growth'],correct:0,why:'Soil air supports respiration by roots and organisms.'}];
+ return [{q:'What is the best first step when revising a new topic?',a:['Identify key ideas and terms','Skip the notes','Guess every answer'],correct:0,why:'Start by understanding the main ideas and vocabulary.'},{q:'What should you do after checking your answers?',a:['Review mistakes and learn why','Ignore incorrect answers','Stop practising forever'],correct:0,why:'Reviewing mistakes helps strengthen understanding.'}];
+}
+function markQuiz(){let score=0;currentQuestionSet.forEach((q,i)=>{let a=document.querySelector(`input[name="q${i}"]:checked`);if(a&&Number(a.value)===q.correct)score++});let r=el('quizResult');r.className='result '+(score===currentQuestionSet.length?'correct':'');r.textContent=`You scored ${score} out of ${currentQuestionSet.length}. `+currentQuestionSet.map((q,i)=>`${i+1}) ${q.why}`).join(' ')}
+init();
+</script>
+</body></html>
